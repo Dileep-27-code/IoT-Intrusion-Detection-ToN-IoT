@@ -1,30 +1,82 @@
-# Intrusion Detection in IoT Networks (ToN-IoT)
+# IoT Intrusion Detection System Using Machine Learning (ToN-IoT)
 
 ## 📌 Overview
-This project audits a published ToN-IoT Intrusion Detection System (IDS) and eliminates data leakage by removing ground-truth and session-identifying features (`type`, `src_ip`, `dst_ip`, `ts`). Using only the **top 15 behavioral traffic features** selected via the **ANOVA F-test**, we tune four base classifiers using `GridSearchCV` and combine them into a **3-fold out-of-fold Stacking Ensemble** with a Logistic Regression meta-learner.
+This project develops a leakage-free Intrusion Detection System (IDS) for IoT networks using the ToN-IoT dataset. It removes leakage-prone features (`type`, `src_ip`, `dst_ip`, `ts`), selects the top 15 behavioral features using ANOVA F-test, and trains four machine learning classifiers.
+
+A **3-fold Stacking Ensemble with Logistic Regression** achieves 99.86% accuracy and a 99.91% F1-score.
 
 ## 📂 Repository Structure
-* [`BTP__report.pdf`](./BTP__report.pdf) — Complete B.Tech Project report detailing the leakage audit, methodology, and evaluation.
-* [`code.ipynb`](./code.ipynb) — Interactive Jupyter Notebook with full preprocessing, model training, and result visualizations.
-* [`source code.py`](./source%20code.py) — Standalone Python script implementing the end-to-end leakage-free IDS pipeline.
-* [`README.md`](./README.md) — Project summary and documentation.
 
-## 📊 Dataset & Behavioral Features
-* **Dataset:** ToN-IoT Network Dataset (`211,045` total network flows)
-* **Train / Test Split:** 80% Training (`168,836` flows) / 20% Held-Out Test (`42,209` flows: `10,000` normal, `32,209` attack)
-* **Top 15 Behavioral Features (ANOVA F-test):**  
-  `proto`, `dns_AA`, `dns_RD`, `dns_RA`, `dns_rejected`, `dns_qtype`, `dns_query`, `src_port`, `dst_port`, `dns_qclass`, `src_pkts`, `ssl_version`, `ssl_resumed`, `ssl_established`, `weird_notice`
+```text
+Intrusion-Detection-IoT/
+│
+├── data/
+│   └── README.md
+├── notebooks/
+│   └── code.ipynb
+├── src/
+│   └── source_code.py
+├── results/
+│   └── confusion_matrices/
+├── BTP__report.pdf
+├── requirements.txt
+├── README.md
+└── LICENSE
+```
+
+## 📊 Dataset
+- **Dataset:** ToN-IoT Network Dataset
+- **Total Records:** 211,045
+- **Training Samples:** 168,836 (80%)
+- **Testing Samples:** 42,209 (20%)
+- **Selected Features:** Top 15 behavioral features using ANOVA F-test.
+
+## ⚙️ Models Used
+1. Gaussian Naive Bayes
+2. Support Vector Machine (RBF)
+3. Random Forest
+4. K-Nearest Neighbors
+5. Stacking Ensemble (Logistic Regression Meta-Learner)
 
 ## 🏆 Test Set Results
-| Model | Accuracy | Precision | Recall | F1-Score | FPR | Total Errors |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Gaussian NB | 83.49% | 85.90% | 93.75% | 89.66% | 49.55% | 6,968 |
-| SVM (RBF) | 98.84% | 99.06% | 99.43% | 99.24% | 3.04% | 488 |
-| Random Forest | 99.73% | 99.70% | 99.95% | 99.82% | 0.97% | 113 |
-| KNN | 99.74% | 99.80% | 99.86% | 99.83% | 0.63% | 108 |
-| **Stacking Ensemble** | **99.86%** | **99.87%** | **99.96%** | **99.91%** | **0.43%** | **57** |
+
+| Model | Accuracy | F1-Score | FPR |
+|---|---:|---:|---:|
+| Gaussian NB | 83.49% | 89.66% | 49.55% |
+| SVM | 98.84% | 99.24% | 3.04% |
+| Random Forest | 99.73% | 99.82% | 0.97% |
+| KNN | 99.74% | 99.83% | 0.63% |
+| **Stacking** | **99.86%** | **99.91%** | **0.43%** |
+
+**Best Model:** Stacking Ensemble with only 57 total errors.
+
+## 🛠️ Technologies Used
+Python, NumPy, Pandas, Scikit-learn, Matplotlib, Seaborn, Jupyter Notebook.
 
 ## 🚀 How to Run
-1. **Install required libraries:**
-   ```bash
-   pip install numpy pandas scikit-learn
+
+```bash
+git clone https://github.com/your-username/Intrusion-Detection-IoT.git
+
+cd Intrusion-Detection-IoT
+
+pip install -r requirements.txt
+
+jupyter notebook notebooks/code.ipynb
+```
+
+Ensure the ToN-IoT dataset is downloaded and its paths are configured before running.
+
+## 📄 Project Report
+[View Complete B.Tech Project Report](./BTP__report.pdf)
+
+## 👨‍💻 Authors
+**P. Dileep Kumar & T. Rajesh**
+
+Indian Institute of Information Technology (IIIT), Sri City
+
+**Supervisor:** Dr. Uppalapati Somalatha
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star!
