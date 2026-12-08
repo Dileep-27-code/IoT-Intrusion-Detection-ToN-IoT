@@ -1,8 +1,4 @@
-# Leakage-Free Intrusion Detection in IoT Networks (ToN-IoT)
-
-**B.Tech Project (BTP) — IIIT Sri City (November 2026)**  
-**Authors:** P. Dileep Kumar, T. Rajesh  
-**Supervisor:** Dr. Uppalapati Somalatha  
+# Intrusion Detection in IoT Networks (ToN-IoT)
 
 ## 📌 Overview
 This project audits a published ToN-IoT Intrusion Detection System (IDS) and eliminates data leakage by removing ground-truth and session-identifying features (`type`, `src_ip`, `dst_ip`, `ts`). Using only the **top 15 behavioral traffic features** selected via the **ANOVA F-test**, we tune four base classifiers using `GridSearchCV` and combine them into a **3-fold out-of-fold Stacking Ensemble** with a Logistic Regression meta-learner.
